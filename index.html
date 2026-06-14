@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> show time </title>
+
+    <style>
+        body {
+            background-color: black;
+        }
+
+        .MyWatch {
+            top: 50%;
+            left: 50%;
+            position: fixed;
+            background-color: rgb(236, 53, 153);
+            padding: 50px;
+            border-radius: 5px;
+            box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 50px;
+            color: white;
+        }
+
+        span {
+            margin: auto;
+            font-size: 50px;
+        }
+    </style>
+
+</head>
+
+<body>
+   <div class="MyWatch">
+        <span class="H"></span>
+        <span class="M"></span> <br>
+        <span class="date"></span>
+    </div>
+
+
+
+
+    <script>
+
+
+        function myTime() {
+            var myDate = new Date();
+            var hr, min = (myDate.getMinutes() < 10) ? "0" + myDate.getMinutes() : myDate.getMinutes(), sec = (myDate.getSeconds() < 10) ? "0" + myDate.getSeconds() :
+                myDate.getSeconds(), M = (myDate.getHours() >= 12) ? "PM" : "AM";
+
+
+
+            if (myDate.getHours() == 0) {
+                hr = 12;
+            } else if (myDate.getHours() > 12) {
+                hr = myDate.getHours() - 12;
+            }
+            else {
+                hr = myDate.getHours();
+            }
+
+            var currenttime = hr + ":" + min + ":" + sec + ":"
+
+
+            document.getElementsByClassName("H")[0].innerHTML = currenttime;
+
+            document.getElementsByClassName("M")[0].innerHTML = M;
+
+            var myday = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thrusday", "Friday", "Satureday"],
+
+                mymonth = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+
+                day = myDate.getDate();
+
+            var currentdate = myday[myDate.getDay()] + "," + mymonth[myDate.getMonth()] + day;
+            document.getElementsByClassName("date")[0].innerHTML = currentdate;
+        }
+        myTime();
+        setInterval(function () {
+            myTime();
+
+        }, 1000);
+    </script>
+</body>
+
+</html>
